@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#075e54">
+  <meta name="description" content="الجعدي شات - تطبيق دردشة احترافي وآمن">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>الجعدي شات</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-72.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════ LOADING ═══════════ -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loader"></div>
+    <div class="loader-text">الجعدي شات</div>
+  </div>
+
+  <!-- ═══════════ AUTH ═══════════ -->
+  <div class="auth-container" id="auth-container" style="display:none">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="logo">💬</span>
+        <h1>الجعدي شات</h1>
+        <p>تواصل بأمان وخصوصية</p>
+      </div>
+      <div class="auth-body">
+        <!-- Login -->
+        <form id="login-form">
+          <div class="form-group">
+            <label>اسم المستخدم</label>
+            <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="login-username" placeholder="username" required autocomplete="username"></div>
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="login-password" placeholder="••••••" required autocomplete="current-password"></div>
+          </div>
+          <div class="auth-error" id="login-error"></div>
+          <button type="submit" class="btn btn-primary" id="login-btn"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+          <p class="auth-switch">ليس لديك حساب؟ <a href="#" id="to-register">إنشاء حساب</a></p>
+        </form>
+
+        <!-- Register -->
+        <form id="register-form" style="display:none">
+          <div class="form-group">
+            <label>الاسم الظاهر</label>
+            <div class="input-wrap"><i class="fas fa-id-card"></i><input type="text" id="reg-name" placeholder="أحمد محمد" required></div>
+          </div>
+          <div class="form-group">
+            <label>اسم المستخدم (إنجليزي)</label>
+            <div class="input-wrap"><i class="fas fa-at"></i><input type="text" id="reg-username" placeholder="ahmed123" required autocomplete="username"></div>
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <div class="input-wrap"><i class="fas fa-lock"></i><input type="password" id="reg-password" placeholder="6 أحرف على الأقل" required autocomplete="new-password"></div>
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور</label>
+            <div class="input-wrap"><i class="fas fa-shield-alt"></i><input type="password" id="reg-confirm" placeholder="أعد كتابة كلمة المرور" required></div>
+          </div>
+          <div class="auth-error" id="register-error"></div>
+          <button type="submit" class="btn btn-primary" id="register-btn"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+          <p class="auth-switch">لديك حساب؟ <a href="#" id="to-login">تسجيل الدخول</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MAIN APP ═══════════ -->
+  <div class="app-wrapper" id="app-container" style="display:none">
+
+    <!-- ── SIDEBAR ── -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="avatar avatar-sm" id="open-settings-btn" style="cursor:pointer; background:rgba(255,255,255,.15);">
+            <i class="fas fa-user" style="font-size:14px; color:white;"></i>
+          </div>
+          <span style="color:white; font-weight:700; font-size:17px;">الجعدي شات</span>
+        </div>
+        <div style="display:flex; gap:4px;">
+          <button class="icon-btn" onclick="App.toggleTheme()" title="الوضع الليلي"><i class="fas fa-moon" id="theme-icon"></i></button>
+          <button class="icon-btn" onclick="Profile.openSettings()" title="الإعدادات"><i class="fas fa-ellipsis-v"></i></button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" id="global-search" placeholder="بحث...">
+        </div>
+      </div>
+
+      <div class="sidebar-content">
+        <!-- Chats Tab -->
+        <div class="tab-panel active" id="chats-panel">
+          <div id="chat-list"></div>
+        </div>
+        <!-- Friends Tab -->
+        <div class="tab-panel" id="friends-panel">
+          <div style="padding:15px;">
+            <div style="display:flex; gap:8px; margin-bottom:15px;">
+              <input type="text" id="friend-code-input" placeholder="اسم المستخدم أو رمز الصداقة" style="flex:1; padding:10px 14px; border-radius:var(--radius-sm); border:2px solid var(--border); background:var(--bg-sidebar); color:var(--text-primary); font-family:inherit; font-size:14px; outline:none;">
+              <button class="btn-sm primary" id="add-friend-btn" style="padding:10px 16px; border-radius:var(--radius-sm); font-size:14px;"><i class="fas fa-plus"></i></button>
+            </div>
+            <div id="pending-section" style="display:none;">
+              <h4 style="color:var(--secondary); margin-bottom:8px; font-size:13px;"><i class="fas fa-bell"></i> طلبات صداقة</h4>
+              <div class="pending-list"></div>
+            </div>
+            <div id="friends-list"></div>
+          </div>
+        </div>
+        <!-- Groups Tab -->
+        <div class="tab-panel" id="groups-panel">
+          <div style="padding:15px;">
+            <button class="btn btn-primary" id="create-group-btn" style="border-radius:var(--radius-lg); margin-bottom:20px;"><i class="fas fa-users"></i> إنشاء مجموعة</button>
+            <div id="groups-list"></div>
+          </div>
+        </div>
+        <!-- Starred Tab -->
+        <div class="tab-panel" id="starred-panel">
+          <div id="starred-list"></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="nav-tab active" data-tab="chats"><i class="fas fa-comment-alt"></i><span>دردشات</span></button>
+        <button class="nav-tab" data-tab="friends"><i class="fas fa-address-book"></i><span>أصدقاء</span><span class="badge"></span></button>
+        <button class="nav-tab" data-tab="groups"><i class="fas fa-users"></i><span>مجموعات</span></button>
+        <button class="nav-tab" data-tab="starred"><i class="fas fa-star"></i><span>مميّزة</span></button>
+      </div>
+
+      <button class="fab" id="fab-btn" title="دردشة جديدة"><i class="fas fa-comment-medical"></i></button>
+    </div>
+
+    <!-- ── CHAT MAIN ── -->
+    <div class="chat-main" id="chat-main">
+      <div class="welcome-screen" id="welcome-screen">
+        <i class="fas fa-comments welcome-icon"></i>
+        <h1>الجعدي شات</h1>
+        <p>أرسل واستقبل الرسائل بخصوصية تامة. اختر محادثة أو ابدأ دردشة جديدة من القائمة الجانبية.</p>
+        <div style="margin-top:auto; padding:30px; font-size:12px; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">
+          <i class="fas fa-lock"></i> مشفّر من الطرفين
+        </div>
+      </div>
+
+      <div class="chat-header" id="chat-header" style="display:none"></div>
+      <div class="messages-area" id="messages-area" style="display:none"></div>
+
+      <div class="input-area" id="input-area" style="display:none">
+        <button class="icon-btn" id="attach-btn"><i class="fas fa-paperclip"></i></button>
+        <div class="message-input-wrap">
+          <input type="text" id="message-input" class="message-input" placeholder="اكتب رسالة..." autocomplete="off">
+        </div>
+        <button class="icon-btn" id="send-btn" style="color:var(--secondary);"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SETTINGS DRAWER ═══════════ -->
+  <div class="drawer" id="settings-drawer">
+    <div class="drawer-header">
+      <button class="icon-btn" id="close-settings-btn"><i class="fas fa-arrow-right"></i></button>
+      <h3>الإعدادات</h3>
+    </div>
+    <div id="profile-drawer-content"></div>
+  </div>
+  <div id="drawer-overlay"></div>
+
+  <!-- Toasts -->
+  <div id="toast-container"></div>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/friends.js"></script>
+  <script src="js/groups.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

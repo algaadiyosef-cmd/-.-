@@ -1,0 +1,59 @@
+{
+  "name": "الجعدي شات | Algaadi Chat",
+  "short_name": "الجعدي شات",
+  "description": "تطبيق دردشة احترافي وآمن - تواصل بخصوصية تامة",
+  "start_url": "/",
+  "scope": "/",
+  "id": "algaadi-chat-pwa",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#075e54",
+  "theme_color": "#075e54",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icons/icon-72.png", "sizes": "72x72", "type": "image/png" },
+    { "src": "icons/icon-96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "icons/icon-128.png", "sizes": "128x128", "type": "image/png" },
+    { "src": "icons/icon-144.png", "sizes": "144x144", "type": "image/png" },
+    { "src": "icons/icon-152.png", "sizes": "152x152", "type": "image/png" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-384.png", "sizes": "384x384", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["social", "communication", "lifestyle"],
+  "lang": "ar",
+  "dir": "rtl",
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "محادثاتي",
+      "short_name": "دردشات",
+      "description": "فتح قائمة المحادثات",
+      "url": "/#chats",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "أصدقائي",
+      "short_name": "أصدقاء",
+      "description": "عرض قائمة الأصدقاء",
+      "url": "/#friends",
+      "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }]
+    }
+  ],
+  "share_target": {
+    "action": "/#share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        { "name": "media", "accept": ["image/*", "video/*", "audio/*"] }
+      ]
+    }
+  },
+  "handle_links": "auto",
+  "launch_handler": { "client_mode": "focus-existing" }
+}
